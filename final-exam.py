@@ -11,17 +11,16 @@ class Customer(Person):
         self.address = address
 
     def place_order(self, item):
-        return
+        return DeliveryOrder(self, item)
 
 class Driver(Person):
-    def __init__(self, name, address, vehicle):
+    def __init__(self, name, vehicle):
         super().__init__(name)
-        super().__init__(address)
         self.vehicle = vehicle
 
     def deliver(self, order):
         order.status = "delivered"
-        print(f"{self.name} is delivering {order.item} to {order.customer.name} using {self.vehicle}")
+        print(f"{self.name} is delivering {order.item} to {order.customer.name} using {self.vehicle}.")
 
 class DeliveryOrder:
     def __init__(self, customer, item, status = "preparing"):
@@ -33,18 +32,18 @@ class DeliveryOrder:
         return print(f"Driver: {driver.name}")
     
     def summary(self):
-        return f"\nOrder Summary:\nItem: {self.item}\nCustomer: {self.customer.name}\nStatus: {self.status}."
+        return f"\nOrder Summary:\nItem: {self.item}\nCustomer: {self.customer.name}\nStatus: {self.status}"
 
 customer1 = Customer(name = "Alice", address = "Somewhere over the Rainbow")
 customer2 = Customer(name = "Bob", address = "Any place anywhere anytime")
-driver1 = Driver(name = "David", address = "David", vehicle = "motorcycle")
+driver1 = Driver(name = "David", vehicle = "motorcycle")
 
 customer1.introduce()
 customer2.introduce()
 driver1.introduce()
 
-order1 = DeliveryOrder(customer1, item = "Laptop")
-order2 = DeliveryOrder(customer2, item = "Headphones")
+order1 = customer1.place_order(item = "Laptop")
+order2 = customer2.place_order(item = "Headphones")
 
 print(order1.summary())
 order1.assign_driver(driver1)
